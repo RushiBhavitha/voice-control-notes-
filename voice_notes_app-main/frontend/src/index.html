@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Voice Control Notes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="logo.png" alt="logo" id="logo" onerror="this.style.display='none'"/>
+      <h1>Voice-Controlled Notes</h1>
+    </header>
+
+    <section class="recorder">
+      <div>
+        <button id="startBtn">Start Recording</button>
+        <button id="stopBtn" disabled>Stop & Save</button>
+        <button id="clearBtn">Clear</button>
+      </div>
+      <input id="noteTitle" placeholder="Note title (or auto)" />
+      <textarea id="transcript" placeholder="Speech transcript will appear here..."></textarea>
+      <div id="status"></div>
+    </section>
+
+    <section class="notes">
+      <h2>Saved Notes</h2>
+      <div id="notesList">Loading...</div>
+    </section>
+
+    <section class="reminder">
+      <h2>Set Reminder</h2>
+      <select id="noteSelect"><option value="">--choose note--</option></select>
+      <input type="datetime-local" id="reminderTime" />
+      <button id="setReminderBtn">Set Reminder</button>
+      <div id="remindersList"></div>
+    </section>
+  </div>
+
+  <audio id="alarmSound" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
